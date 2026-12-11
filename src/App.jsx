@@ -171,6 +171,8 @@ const WHY_ME = [
   { icon: "🎨", title: "UI/UX Focused", desc: "Every project is designed to feel good to use, not just functional." },
   { icon: "🔄", title: "Adaptable", desc: "Comfortable across the full stack - from React frontends to Node.js backends." },
   { icon: "📦", title: "Deployment Ready", desc: "All projects are live, cloud-deployed, and CI/CD integrated." },
+  { icon: "🔒", title: "Privacy by Design", desc: "I built OwnTrace to find accounts and subscriptions from email headers without reading message bodies." },
+  { icon: "⚙️", title: "Reliable Background Processing", desc: "I used Redis and BullMQ to queue email syncs in OwnTrace. MongoDB checkpoints let workers resume where they left off after an interruption." },
 ];
 
 function useLocalTime() {
