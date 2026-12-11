@@ -763,7 +763,7 @@ export default function Portfolio() {
           <div className="sec-head">
             <motion.span variants={fadeUp} className="sec-label">01 / About</motion.span>
             <motion.h2 variants={fadeUp} className="sec-title">Who I Am</motion.h2>
-            <motion.p variants={fadeUp} className="sec-sub">Third-year B.E. student building things that actually ship.</motion.p>
+            <motion.p variants={fadeUp} className="sec-sub">Fourth-year B.E. student building things that actually ship.</motion.p>
           </div>
           <div className="about-grid">
             <motion.div variants={fadeUp}>
