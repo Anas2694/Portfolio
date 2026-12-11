@@ -8,6 +8,7 @@ const GCP_CERTIFICATE_URL = "/assets/google-cloud-career-launchpad-certificate.p
 const DELTA_CERTIFICATE_URL = "/assets/delta-full-stack-certificate.pdf";
 const CISCO_CERTIFICATE_URL = "/assets/cisco-forecast-league-certificate.pdf";
 const EXITLENS_VIDEO = "/assets/exitlens-demo.mp4";
+const OWNTRACE_VIDEO = "/assets/owntrace-demo.mp4";
 const POSTVISIT_VIDEO = "/assets/postvisit-demo.mp4";
 const URBANSTAY_VIDEO = "/assets/urbanstay-demo.mp4";
 const NEKO_SCRIPT_URL = "https://louisabraham.github.io/nekojs/neko.js";
@@ -36,6 +37,24 @@ const devicon = (name, variant = "original") =>
 const simpleIcon = (slug, color = "22e276") => `https://cdn.simpleicons.org/${slug}/${color}`;
 
 const PROJECTS = [
+  {
+    id: 4,
+    title: "OwnTrace",
+    tagline: "AI-Powered Digital Identity & Email Intelligence",
+    desc: "Find forgotten accounts and recurring subscriptions using Gmail and Outlook message headers. Ask TRACE which services you use or what needs attention, and get answers based on your own records.",
+    stack: ["React.js", "Node.js", "MongoDB", "Redis", "Express.js", "BullMQ", "OAuth 2.0", "Gmail API", "Microsoft Graph", "LLMs", "RAG", "Docker Compose", "AWS EC2", "Caddy"],
+    features: [
+      "Account discovery via Gmail API and Microsoft Graph with OAuth 2.0",
+      "Identity graph linking email addresses, accounts and domains",
+      "TRACE assistant with read-only access to relevant records",
+      "Email classification and application tracking",
+      "Redis and BullMQ workers that resume interrupted syncs from MongoDB checkpoints",
+    ],
+    live: "https://owntrace2.duckdns.org",
+    github: "https://github.com/Anas2694/owntrace",
+    video: OWNTRACE_VIDEO,
+    color: "#55d4f2",
+  },
   {
     id: 1,
     title: "ExitLens",
@@ -90,7 +109,7 @@ const PROJECTS = [
       "CI/CD with GitHub Actions",
     ],
     live: "https://urbanstay-81ly.onrender.com",
-    github: "https://github.com/Anas2694",
+    github: "https://github.com/Anas2694/UrbanStay",
     video: URBANSTAY_VIDEO,
     demo: null,
     color: "#f59e0b",
@@ -103,6 +122,8 @@ const SKILLS_FLAT = [
   { name: "Node.js", icon: devicon("nodejs"), symbol: "N", color: "#3c873a" },
   { name: "Express.js", icon: simpleIcon("express", "f7f7f7"), symbol: "Ex", color: "#f7f7f7" },
   { name: "MongoDB", icon: devicon("mongodb"), symbol: "M", color: "#00ed64" },
+  { name: "Redis", icon: devicon("redis"), symbol: "R", color: "#dc382d" },
+  { name: "BullMQ", icon: "/assets/bullmq.ico", symbol: "BQ", color: "#e74131" },
   { name: "JavaScript", icon: devicon("javascript"), symbol: "JS", color: "#f7df1e" },
   { name: "TypeScript", icon: devicon("typescript"), symbol: "TS", color: "#3178c6" },
   { name: "Python", icon: devicon("python"), symbol: "Py", color: "#ffd43b" },
@@ -112,10 +133,13 @@ const SKILLS_FLAT = [
   { name: "HTML", icon: devicon("html5"), symbol: "H", color: "#e34f26" },
   { name: "CSS", icon: devicon("css3"), symbol: "CSS", color: "#1572b6" },
   { name: "Tailwind CSS", icon: devicon("tailwindcss"), symbol: "Tw", color: "#38bdf8" },
-  { name: "EJS", icon: devicon("ejs"), symbol: "E", color: "#b4ca65" },
+  { name: "EJS", icon: "/assets/ejs.svg", symbol: "E", color: "#b4ca65" },
   { name: "Bootstrap", icon: devicon("bootstrap"), symbol: "B", color: "#7952b3" },
   { name: "REST APIs", icon: simpleIcon("openapiinitiative", "22e276"), symbol: "API", color: "#22e276" },
   { name: "JWT Auth", icon: simpleIcon("jsonwebtokens", "d63aff"), symbol: "JWT", color: "#d63aff" },
+  { name: "OAuth 2.0", icon: devicon("oauth"), symbol: "OA", color: "#939393" },
+  { name: "Gmail API", icon: simpleIcon("gmail", "EA4335"), symbol: "G", color: "#ea4335" },
+  { name: "Microsoft Graph", icon: "/assets/microsoft.svg", symbol: "MS", color: "#00a4ef" },
   { name: "Git", icon: devicon("git"), symbol: "Git", color: "#f05032" },
   { name: "GitHub", icon: simpleIcon("github", "f7f7f7"), symbol: "GH", color: "#f7f7f7" },
   { name: "Postman", icon: devicon("postman"), symbol: "P", color: "#ff6c37" },
@@ -127,6 +151,9 @@ const SKILLS_FLAT = [
   { name: "GitHub Actions", icon: simpleIcon("githubactions", "2088ff"), symbol: "GA", color: "#2088ff" },
   { name: "CI/CD", icon: simpleIcon("githubactions", "22e276"), symbol: "CI", color: "#22e276" },
   { name: "Docker", icon: devicon("docker"), symbol: "D", color: "#2496ed" },
+  { name: "Docker Compose", icon: devicon("docker"), symbol: "DC", color: "#2496ed" },
+  { name: "AWS EC2", icon: "/assets/aws-ec2.svg", symbol: "EC2", color: "#ff9900" },
+  { name: "Caddy", icon: simpleIcon("caddy", "1F88C0"), symbol: "C", color: "#1f88c0" },
   { name: "Kubernetes", icon: devicon("kubernetes"), symbol: "K8s", color: "#326ce5" },
   { name: "Vercel", icon: simpleIcon("vercel", "f7f7f7"), symbol: "V", color: "#f7f7f7" },
   { name: "Claude Code", icon: simpleIcon("claude", "ff7a45"), symbol: "AI", color: "#ff7a45" },
@@ -308,7 +335,7 @@ function ProjectCard({ p, onClick }) {
     <motion.div
       ref={cardRef}
       variants={fadeUp}
-      className={`project-card ${p.featured ? "featured" : ""} ${previewing ? "previewing" : ""}`}
+      className={`project-card ${p.featured ? "featured" : ""}`}
       onClick={() => onClick(p)}
       onMouseEnter={() => setInteracting(true)}
       onMouseLeave={() => setInteracting(false)}
@@ -321,8 +348,7 @@ function ProjectCard({ p, onClick }) {
       <div className="project-accent" style={{ background: p.color }} />
       {p.video && (
         <div className="project-video-wrap" aria-hidden="true">
-          <video ref={videoRef} className="project-video" src={p.video} muted loop playsInline preload="metadata" />
-          <div className="project-video-label">Preview</div>
+          <video ref={videoRef} className="project-video" src={p.video} poster={p.video.replace(/\.mp4$/, ".webp")} muted loop playsInline preload="metadata" />
         </div>
       )}
       <div className="project-body">
@@ -782,7 +808,7 @@ export default function Portfolio() {
           <div className="sec-head">
             <motion.span variants={fadeUp} className="sec-label">03 / Projects</motion.span>
             <motion.h2 variants={fadeUp} className="sec-title">What I've Built</motion.h2>
-            <motion.p variants={fadeUp} className="sec-sub">Three production apps, all live.</motion.p>
+            <motion.p variants={fadeUp} className="sec-sub">{PROJECTS.length} full-stack projects, with live demos and source code.</motion.p>
           </div>
           <div className="proj-grid">
             {PROJECTS.map((p) => <ProjectCard key={p.id} p={p} onClick={setModal} />)}

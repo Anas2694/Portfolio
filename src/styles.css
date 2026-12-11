@@ -1106,8 +1106,14 @@ textarea {
 
 .proj-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.4rem;
+}
+
+@media (max-width: 760px) {
+  .proj-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .project-card {
@@ -1118,66 +1124,20 @@ textarea {
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--bg2);
-  cursor: pointer;
-  transition: all 0.3s ease;
+  cursor: default;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .project-video-wrap {
-  position: relative;
-  height: 0;
   overflow: hidden;
-  border-bottom: 1px solid transparent;
-  background: #100b09;
-  opacity: 0;
-  transition:
-    height 0.28s ease,
-    opacity 0.28s ease,
-    border-color 0.28s ease;
-}
-
-.project-card:hover .project-video-wrap,
-.project-card:focus-within .project-video-wrap,
-.project-card.previewing .project-video-wrap {
-  height: 170px;
-  border-color: var(--border);
-  opacity: 1;
+  border-bottom: 1px solid var(--border);
 }
 
 .project-video {
   display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1402 / 656;
   object-fit: cover;
-}
-
-.project-card:hover .project-video,
-.project-card:focus-within .project-video,
-.project-card.previewing .project-video {
-  animation: videoWake 0.01s both;
-}
-
-.project-video-label {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 6px;
-  background: rgba(8, 7, 6, 0.72);
-  color: #f8fafc;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 4px 8px;
-  text-transform: uppercase;
-}
-
-@keyframes videoWake {
-  from {
-    opacity: 0.98;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 .project-card:hover,
